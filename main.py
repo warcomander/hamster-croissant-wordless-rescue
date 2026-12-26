@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""The Rescue Is Heavier Than the Rescuer.
+"""Crank by Crank, the Rescue Moves.
 
-Wordless picture entry: a tiny hamster in a red scarf strains to drag a
-giant croissant across a cozy kitchen counter by rope. The program copies
-the bundled artwork byte-for-byte to /output/entry.png (a whole JPEG,
-1024x1024, under 1 MiB), deterministically and with no network access.
+Wordless picture entry: a tiny grey-and-white hamster in a red scarf,
+teeth clenched and sweating, works a wooden hand winch whose rope is
+looped around a giant croissant, hauling it across a warm kitchen
+counter crank by crank. The program copies the bundled artwork
+byte-for-byte to /output/entry.png (a whole JPEG, 1024x1024, under
+1 MiB), deterministically and with no network access.
 """
 
 from pathlib import Path
@@ -18,6 +20,9 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     source = here / "entry.jpg"
     data = source.read_bytes()
+    if not data:
+        raise ValueError("entry.jpg is empty")
+    # Whole-JPEG check: SOI marker first, EOI marker last.
     if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
         raise ValueError("entry.jpg is not a whole JPEG")
     if len(data) > MAX_BYTES:
